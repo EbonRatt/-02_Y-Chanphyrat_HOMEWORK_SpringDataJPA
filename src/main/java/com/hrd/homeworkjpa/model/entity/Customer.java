@@ -1,15 +1,18 @@
 package com.hrd.homeworkjpa.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.hrd.homeworkjpa.model.reponse.CustomerResponse;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.List;
 
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Setter
 @Getter
 @Entity
+@Builder
 @Table(name = "customers")
 public class Customer {
 
@@ -31,5 +34,11 @@ public class Customer {
     private CustomerAccount customerAccount;
 
     @OneToMany(mappedBy = "customer")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     private List<Order> orders;
+
+    public CustomerResponse toCustomerResponse(){
+        return new CustomerResponse(this.id,this.name,this.address,this.phoneNumber,this.customerAccount.toCustomerAccountResponse(),this.orders);
+    }
+
 }

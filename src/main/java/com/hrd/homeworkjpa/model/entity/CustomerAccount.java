@@ -1,14 +1,14 @@
 package com.hrd.homeworkjpa.model.entity;
 
+import com.hrd.homeworkjpa.model.reponse.CustomerAccountResponse;
+import com.hrd.homeworkjpa.model.reponse.CustomerResponse;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Setter
+@Builder
 @Getter
 @Entity
 @Table(name = "customer_accounts")
@@ -31,4 +31,9 @@ public class CustomerAccount {
     @OneToOne
     @JoinColumn(name = "customer_id")
     private Customer customer;
+
+    public CustomerAccountResponse toCustomerAccountResponse(){
+        return new CustomerAccountResponse(this.id,this.userName,this.password,this.isActive);
+    }
+
 }
