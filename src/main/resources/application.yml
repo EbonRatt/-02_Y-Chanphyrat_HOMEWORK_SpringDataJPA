@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: HomeworkJPA
+  datasource:
+    username: postgres
+    url: jdbc:postgresql://localhost:8081/postgres
+    password: 123
+  jpa:
+    hibernate:
+      ddl-auto: create-drop

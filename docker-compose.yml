@@ -1,0 +1,18 @@
+services:
+  postgresDb:
+    image: postgres:latest
+    container_name: postgresDb
+    environment:
+      POSTGRES_PASSWORD: 123
+    volumes:
+      - BackupDb:/var/lib/postgresql/data
+    ports:
+      - "8081:5432"
+    networks:
+      - ZoneA
+
+
+volumes:
+  BackupDb:
+networks:
+  ZoneA:
