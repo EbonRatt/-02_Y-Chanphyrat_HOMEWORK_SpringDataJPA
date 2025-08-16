@@ -1,4 +1,8 @@
 package com.hrd.homeworkjpa.model.request;
 
-public class OrderRequest {
+public record OrderRequest (
+        Integer quantity,
+        Long productId
+){
+
 }

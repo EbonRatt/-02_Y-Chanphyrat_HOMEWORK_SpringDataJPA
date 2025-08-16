@@ -4,31 +4,33 @@ import com.hrd.homeworkjpa.model.entity.Customer;
 import com.hrd.homeworkjpa.model.entity.CustomerAccount;
 
 
-public record CustomerRequest (
-     String name,
-     String address,
-     String phoneNumber,
-     String username,
-     String password
-)
-{
-     public Customer mapToEntity(){
-         Customer customer = Customer.builder()
-                 .name(this.name)
-                 .address(this.address)
-                 .phoneNumber(this.phoneNumber)
-                 .build();
+public record CustomerRequest(
+        String name,
+        String address,
+        String phoneNumber,
+        String username,
+        String password
+) {
+    public CustomerAccountRequest customerAccountRequest() {
+        return new CustomerAccountRequest(this.username, this.password);
+    }
 
-         CustomerAccount account = CustomerAccount.builder()
-                 .userName(this.username)
-                 .password(this.password)
-                 .isActive(true)
-                 .build();
+    public Customer mapToEntity() {
+        Customer customer = Customer.builder()
+                .name(this.name)
+                .address(this.address)
+                .phoneNumber(this.phoneNumber)
+                .build();
 
-         account.setCustomer(customer);
-         customer.setCustomerAccount(account);
+        CustomerAccount account = CustomerAccount.builder()
+                .userName(this.username)
+                .password(this.password)
+                .isActive(true)
+                .build();
 
-         return customer;
-     }
+        account.setCustomer(customer);
+        customer.setCustomerAccount(account);
 
+        return customer;
+    }
 }

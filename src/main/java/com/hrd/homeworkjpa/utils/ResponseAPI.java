@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Builder
 @Data
-public class ResponseAPI<T> {
+public class ResponseAPI<T>  {
 
     private String message;
 

@@ -4,7 +4,8 @@ import jakarta.persistence.Column;
 
 public record CustomerAccountResponse(
         Long id,
-        String userName, String password,
+        String userName,
+        String password,
         Boolean isActive
 ) {
 }

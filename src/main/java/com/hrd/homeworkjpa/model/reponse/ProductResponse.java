@@ -1,4 +1,11 @@
 package com.hrd.homeworkjpa.model.reponse;
 
-public class ProductResponse {
+import java.math.BigDecimal;
+
+public record ProductResponse(
+        Long id,
+        String name,
+        BigDecimal unitPrice,
+        String description
+) {
 }

@@ -1,5 +1,15 @@
 package com.hrd.homeworkjpa.model.enums;
 
-public enum CustomerEnum {
-    ID,NAME
+import com.hrd.homeworkjpa.utils.Pagination;
+import lombok.Getter;
+
+@Getter
+public enum CustomerEnum implements Pagination.SortFieldProvider {
+    ID("id"),
+    NAME("name");
+    private final String field;
+
+    CustomerEnum(String field) {
+        this.field = field;
+    }
 }

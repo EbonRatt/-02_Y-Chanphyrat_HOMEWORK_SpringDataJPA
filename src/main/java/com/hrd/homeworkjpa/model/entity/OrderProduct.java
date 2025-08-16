@@ -1,10 +1,7 @@
 package com.hrd.homeworkjpa.model.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.List;
 
@@ -13,11 +10,13 @@ import java.util.List;
 @Setter
 @Getter
 @Entity
+@Builder
 @Table(name = "order_Items")
 public class OrderProduct {
 
     @EmbeddedId
-    private OrderProductsId orderProductsId;
+    @Builder.Default
+    private OrderProductsId orderProductsId = new OrderProductsId();
 
     @Column(nullable = false)
     private Integer quantity;

@@ -2,6 +2,7 @@ package com.hrd.homeworkjpa.model.entity;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.hrd.homeworkjpa.model.reponse.CustomerResponse;
+import com.hrd.homeworkjpa.model.request.CustomerRequest;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -38,7 +39,15 @@ public class Customer {
     private List<Order> orders;
 
     public CustomerResponse toCustomerResponse(){
-        return new CustomerResponse(this.id,this.name,this.address,this.phoneNumber,this.customerAccount.toCustomerAccountResponse(),this.orders);
+        return new CustomerResponse(this.id,this.name,this.address,this.phoneNumber,this.customerAccount.getUserName(),this.customerAccount.getPassword(),this.customerAccount.getIsActive());
     }
+
+    public void updateFromRequest(CustomerRequest request) {
+        this.name = request.name();
+        this.address = request.address();
+        this.phoneNumber = request.phoneNumber();
+        this.customerAccount.updateFromRequest(request.customerAccountRequest());
+    }
+
 
 }

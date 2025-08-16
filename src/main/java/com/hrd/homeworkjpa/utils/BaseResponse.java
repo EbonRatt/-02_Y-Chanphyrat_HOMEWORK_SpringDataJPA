@@ -3,10 +3,15 @@ package com.hrd.homeworkjpa.utils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-public class BaseResponse<T> extends ResponseEntity<<ResponseAPI<T>>{
+public abstract class BaseResponse {
 
-public BaseResponse(T data, String message, HttpStatus status) {
-    super(new ResponseAPI<>(data, message, status.value()), status);
-}
-    
+    public <T> ResponseEntity<ResponseAPI<T>> buildResponse(T payload, String message, HttpStatus status) {
+        ResponseAPI<T> body = ResponseAPI.<T>builder()
+                .message(message)
+                .payload(payload)
+                .httpStatus(status)
+                .build();
+        return ResponseEntity.status(status).body(body);
+    }
+
 }

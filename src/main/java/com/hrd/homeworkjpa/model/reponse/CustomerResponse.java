@@ -7,12 +7,13 @@ import lombok.Data;
 import java.util.List;
 
 public record CustomerResponse(
-         Long id,
-         String name,
-         String address,
-         String phoneNumber,
-         CustomerAccountResponse customerAccount,
-         List<Order> orders
+        Long id,
+        String name,
+        String address,
+        String phoneNumber,
+        String username,
+        String password,
+        Boolean isActive
 ) {
 
 }

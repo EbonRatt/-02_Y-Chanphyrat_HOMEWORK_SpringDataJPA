@@ -2,6 +2,8 @@ package com.hrd.homeworkjpa.model.entity;
 
 import com.hrd.homeworkjpa.model.reponse.CustomerAccountResponse;
 import com.hrd.homeworkjpa.model.reponse.CustomerResponse;
+import com.hrd.homeworkjpa.model.request.CustomerAccountRequest;
+import com.hrd.homeworkjpa.model.request.CustomerRequest;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -34,6 +36,11 @@ public class CustomerAccount {
 
     public CustomerAccountResponse toCustomerAccountResponse(){
         return new CustomerAccountResponse(this.id,this.userName,this.password,this.isActive);
+    }
+
+    public void updateFromRequest(CustomerAccountRequest request) {
+        this.setUserName(request.username());
+        this.setPassword(request.password());
     }
 
 }
