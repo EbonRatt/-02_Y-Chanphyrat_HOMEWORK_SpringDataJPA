@@ -1,4 +1,4 @@
 package com.hrd.homeworkjpa.model.reponse;
 
-public class OrderReponse {
+public class OrderResponse {
 }
